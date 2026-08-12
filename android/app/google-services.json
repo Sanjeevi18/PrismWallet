@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "642829936629",
+    "project_id": "mywallet-fddb2",
+    "storage_bucket": "mywallet-fddb2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:642829936629:android:6b7ed011d17df64c8d22bc",
+        "android_client_info": {
+          "package_name": "com.example.mywallet"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCR88Y_3zGHctuxrv1AWUqbgiKESZBmYhI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
