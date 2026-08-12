@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 import 'income_service.dart';
 import 'income_model.dart';
+import '../dashboard/dashboard_controller.dart';
 
 class IncomeController extends GetxController {
   final IncomeService _incomeService = IncomeService();
@@ -183,6 +184,11 @@ class IncomeController extends GetxController {
       await _incomeService.addIncome(income);
       await fetchIncomes();
 
+      // Refresh dashboard to show updated data immediately
+      if (Get.isRegistered<DashboardController>()) {
+        Get.find<DashboardController>().fetchDashboardData();
+      }
+
       // Reset form fields
       magicController.clear();
       amountController.clear();
@@ -210,6 +216,11 @@ class IncomeController extends GetxController {
     try {
       await _incomeService.deleteIncome(id);
       await fetchIncomes();
+
+      // Refresh dashboard to show updated data immediately
+      if (Get.isRegistered<DashboardController>()) {
+        Get.find<DashboardController>().fetchDashboardData();
+      }
     } catch (e) {
       Get.snackbar('Error', 'Failed to delete income entry',
           snackPosition: SnackPosition.TOP);

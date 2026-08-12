@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 import 'expense_service.dart';
 import 'expense_model.dart';
+import '../dashboard/dashboard_controller.dart';
 
 class ExpenseController extends GetxController {
   final ExpenseService _expenseService = ExpenseService();
@@ -172,6 +173,11 @@ class ExpenseController extends GetxController {
       await _expenseService.addExpense(expense);
       await fetchExpenses();
 
+      // Refresh dashboard to show updated data immediately
+      if (Get.isRegistered<DashboardController>()) {
+        Get.find<DashboardController>().fetchDashboardData();
+      }
+
       magicController.clear();
       amountController.clear();
       titleController.clear();
@@ -198,6 +204,11 @@ class ExpenseController extends GetxController {
     try {
       await _expenseService.deleteExpense(id);
       await fetchExpenses();
+
+      // Refresh dashboard to show updated data immediately
+      if (Get.isRegistered<DashboardController>()) {
+        Get.find<DashboardController>().fetchDashboardData();
+      }
     } catch (e) {
       Get.snackbar('Error', 'Failed to delete expense entry',
           snackPosition: SnackPosition.TOP);
